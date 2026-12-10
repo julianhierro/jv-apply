@@ -10,6 +10,7 @@
 <meta property="og:title" content="Apply · Jacked Vegans">
 <meta property="og:description" content="Helping Skinny Fat &amp; Overweight Vegans Lose Fat, Build Muscle, Tone Up and Get Lean">
 <meta property="og:image" content="assets/cover.png">
+<script src="assets/pixel.js?v=1"></script>
 <!-- Google Analytics 4 (same property as the sales page) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7F1M0GV15Y"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7F1M0GV15Y');</script>
@@ -40,6 +41,7 @@
     if (!ok) return;
     booked = true;
     send('optin');
+    try { if (!localStorage.getItem('jv_sched')) { window.jvTrack('Schedule', { content_name: 'Free consultation' }); if (window.fbq) localStorage.setItem('jv_sched', Date.now()); } } catch (x) {}
     if (window.gtag) { gtag('event', 'book_call', { form: 'apply' }); gtag('event', 'generate_lead', { form: 'apply' }); }
     setTimeout(function () { location.href = 'thanks/' + (q.get('jvtest') === '1' ? '?jvtest=1' : ''); }, 1200);
   });
