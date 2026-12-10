@@ -237,7 +237,10 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:26px 20px 90p
 .lb.open{display:flex}
 .lb img{max-height:90vh;width:auto;border-radius:8px}
 
-body.jv-editing .sticky{display:none}
+/* edit mode: the bottom bar sits at the end of the page as a normal block so it can be clicked and edited */
+body.jv-editing .sticky{position:static;transform:none;display:flex;flex-direction:column;align-items:center;gap:8px;margin:30px auto 90px;max-width:640px;border:2px dashed #1a5cff;border-radius:14px;padding:34px 16px 16px;backdrop-filter:none;position:relative}
+body.jv-editing .sticky::before{content:"Bottom bar \2014  pinned to the bottom of the screen for visitors";position:absolute;top:8px;left:0;right:0;text-align:center;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;color:#1a5cff}
+body.jv-editing .sticky small{display:block}
 
 @media (min-width:760px){
   .top{height:110px}.top img{height:230px}
