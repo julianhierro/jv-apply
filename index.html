@@ -41,7 +41,7 @@
     if (!ok) return;
     booked = true;
     send('optin');
-    try { if (!localStorage.getItem('jv_sched')) { window.jvTrack('Schedule', { content_name: 'Free consultation' }); if (window.fbq) localStorage.setItem('jv_sched', Date.now()); } } catch (x) {}
+    try { if (Date.now() - (+localStorage.getItem('jv_sched') || 0) > 1800000) { window.jvTrack('Schedule', { content_name: 'Free consultation' }); if (window.fbq) localStorage.setItem('jv_sched', Date.now()); } } catch (x) {}
     if (window.gtag) { gtag('event', 'book_call', { form: 'apply' }); gtag('event', 'generate_lead', { form: 'apply' }); }
     setTimeout(function () { location.href = 'thanks/' + (q.get('jvtest') === '1' ? '?jvtest=1' : ''); }, 1200);
   });
