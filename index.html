@@ -138,12 +138,10 @@ h1{font-size:36px;line-height:1.1;font-weight:900;margin:0 0 16px}
 .coach p{margin:0 0 10px;font-size:15px;color:#33372f}
 .coach blockquote{margin:12px 0 0;border-left:3px solid var(--g);padding-left:12px;font-weight:600;font-size:15px}
 
-/* pillars carousel (stands in for the recipe carousel) */
-.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.track{display:flex;gap:14px;width:max-content;animation:scroll 40s linear infinite}
-.marquee:hover .track{animation-play-state:paused}
-@keyframes scroll{to{transform:translateX(-50%)}}
-.pillar{width:260px;flex:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+/* 5 pillars: static grid, all visible at once */
+.marquee{max-width:1180px;margin:0 auto;padding:0 20px}
+.track{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.pillar{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
 .pillar .n{font-size:28px;font-weight:900;color:var(--hl);-webkit-text-stroke:1px var(--g)}
 .pillar h3{font-size:18px;margin:4px 0 6px}
 .pillar p{margin:0;font-size:14px;color:var(--muted)}
@@ -235,9 +233,6 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:26px 20px 90p
 .lb.open{display:flex}
 .lb img{max-height:90vh;width:auto;border-radius:8px}
 
-/* edit mode: lay the carousel out flat so every pillar can be reached */
-body.jv-editing .track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;padding:0 20px}
-body.jv-editing .marquee{-webkit-mask-image:none;mask-image:none}
 body.jv-editing .sticky{display:none}
 
 @media (min-width:760px){
@@ -901,7 +896,6 @@ body.jv-editing .sticky{display:none}
       if (current) return;                          // the file is already right
       if (cached && cached.updatedAt === d.updatedAt) return;   // already replayed from cache
       applyAll(d.edits);
-      if (window.__jvPillars) window.__jvPillars();
     })
     .catch(function () {})
     .then(function () { if (window.__jvRelease) window.__jvRelease(); });
@@ -913,13 +907,6 @@ document.querySelectorAll('.cta').forEach(function (a) {
   a.addEventListener('click', function () { if (window.gtag) gtag('event', 'book_call_click', { form: 'apply', where: a.dataset.where }); });
 });
 
-// pillars carousel: a second, hidden copy makes the loop seamless (visitors only; never while editing)
-window.__jvPillars = function () {
-  var t = document.getElementById('pillars'), q = new URLSearchParams(location.search);
-  if (!t || q.get('edit') === '1' || q.get('view') === 'preview' || window.self !== window.top) return;
-  t.querySelectorAll('.pillar-clone').forEach(function (c) { c.remove(); });
-  t.querySelectorAll('.pillar').forEach(function (c) { var k = c.cloneNode(true); k.className = 'pillar pillar-clone'; k.setAttribute('aria-hidden', 'true'); ['data-eid','data-etext'].forEach(function(a){ k.removeAttribute(a); k.querySelectorAll('['+a+']').forEach(function(x){x.removeAttribute(a);}); }); t.appendChild(k); });
-};
 
 // video facades
 document.addEventListener('click', function (e) {
@@ -948,7 +935,6 @@ if ('IntersectionObserver' in window) {
   new IntersectionObserver(function (es) { bookVisible = es[0].isIntersecting; upd(); }).observe(document.getElementById('apply'));
 }
 </script>
-<script>window.__jvPillars();</script>
 <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
 </body>
 </html>
