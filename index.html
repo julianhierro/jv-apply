@@ -232,6 +232,35 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:26px 20px 90p
 /* sticky */
 .sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(250,250,246,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s;z-index:20;display:flex;align-items:center;gap:12px}
 .sticky.show{transform:none}
+/* ── phones: tighter, shorter page (no copy changes) ── */
+@media (max-width:640px){
+  section{padding:40px 0}
+  .hero{padding:18px 0 28px}
+  .pill{font-size:11.5px;padding:5px 12px;margin-bottom:12px}
+  h1{font-size:28px;line-height:1.12;margin-bottom:10px}
+  .sub{font-size:16px;margin-bottom:14px}
+  .tp{margin-bottom:14px}
+  h2{font-size:25px}
+  .lead{font-size:15px;margin-bottom:20px}
+  .vsl{border-radius:14px}
+  .vsl-cap{margin-bottom:16px}
+  .track{grid-template-columns:1fr 1fr;gap:10px}
+  .pillar{padding:14px;border-radius:14px}
+  .pillar:last-child{grid-column:1/-1}
+  .pillar .n{font-size:22px}
+  .pillar h3{font-size:16px}
+  .pillar p{font-size:13px;line-height:1.45}
+  .coach img{aspect-ratio:5/4}
+  .coach-body{padding:18px}
+  .coach h3{font-size:22px}
+  .coach-body.cl > p:first-of-type{max-height:7.4em;margin-bottom:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+  .coach-body.cl > p ~ p, .coach-body.cl > blockquote{display:none}
+  .more{display:inline-block;margin-top:4px;background:none;border:0;padding:6px 0;font:inherit;font-weight:800;font-size:14px;color:var(--gd);cursor:pointer}
+  .sticky{padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+  .sticky .btn{padding:13px 18px;font-size:15.5px}
+}
+body.jv-editing .more{display:none}
+
 .sticky small{display:none;font-weight:600;color:var(--muted)}
 .sticky .btn{max-width:none;padding:15px 20px;font-size:16px;box-shadow:none}
 
@@ -945,6 +974,19 @@ document.addEventListener('click', function (e) {
 lb.addEventListener('click', function () { lb.classList.remove('open'); });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('open'); });
 
+
+// phones: fold long coach bios behind "Read more" (never in the editor)
+(function(){
+  if (document.body.classList.contains('jv-editing') || /[?&](edit=1|view=preview)/.test(location.search) || window.self!==window.top) return;
+  if (!matchMedia('(max-width:640px)').matches) return;
+  document.querySelectorAll('.coach-body').forEach(function(b){
+    if ((b.textContent||'').length < 420) return;
+    b.classList.add('cl');
+    var btn=document.createElement('button'); btn.type='button'; btn.className='more'; btn.setAttribute('data-noedit',''); btn.textContent='Read more ↓';
+    btn.addEventListener('click',function(){ b.classList.remove('cl'); btn.remove(); });
+    b.appendChild(btn);
+  });
+})();
 // sticky CTA once the hero button scrolls away, hidden while the calendar is on screen
 var sticky = document.getElementById('sticky'), heroGone = false, bookVisible = false;
 function upd(){ sticky.classList.toggle('show', heroGone && !bookVisible); }
