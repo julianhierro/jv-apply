@@ -438,6 +438,32 @@
     }, true);
   }
 
+  // ── Dialogs ─────────────────────────────────────────────────────────────
+  // Some embedded browsers (the Claude desktop browser pane) throw on prompt()/confirm().
+  // ask()/askOk() use the native box when it works and an in-page dialog when it doesn't.
+  function jvDialog(msg, def, isConfirm, cb) {
+    var w = document.createElement("div"); w.className = "jv-dlg"; w.setAttribute("data-noedit", "");
+    var pw = /password/i.test(msg);
+    w.innerHTML = '<div class="jv-dlg-box"><div class="jv-dlg-msg"></div>' +
+      (isConfirm ? "" : '<input class="jv-dlg-in" type="' + (pw ? "password" : "text") + '" autocomplete="' + (pw ? "current-password" : "off") + '">') +
+      '<div class="jv-dlg-b"><button type="button" class="jv-dlg-no">Cancel</button><button type="button" class="jv-dlg-ok">OK</button></div></div>';
+    w.querySelector(".jv-dlg-msg").textContent = msg;
+    var inp = w.querySelector(".jv-dlg-in"); if (inp) inp.value = def == null ? "" : def;
+    var closed = false;
+    function done(v) { if (closed) return; closed = true; w.remove(); cb(v); }
+    w.querySelector(".jv-dlg-ok").addEventListener("click", function (e) { e.stopPropagation(); e.preventDefault(); done(isConfirm ? true : inp.value); });
+    w.querySelector(".jv-dlg-no").addEventListener("click", function (e) { e.stopPropagation(); e.preventDefault(); done(isConfirm ? false : null); });
+    w.addEventListener("keydown", function (e) {
+      e.stopPropagation();
+      if (e.key === "Enter") { e.preventDefault(); done(isConfirm ? true : inp.value); }
+      else if (e.key === "Escape") { e.preventDefault(); done(isConfirm ? false : null); }
+    });
+    document.body.appendChild(w);
+    setTimeout(function () { (inp || w.querySelector(".jv-dlg-ok")).focus(); if (inp) inp.select(); }, 0);
+  }
+  function ask(msg, def, cb) { var r; try { r = window.prompt(msg, def == null ? "" : def); } catch (e) { jvDialog(msg, def, false, cb); return; } cb(r); }
+  function askOk(msg, cb) { var r; try { r = window.confirm(msg); } catch (e) { jvDialog(msg, "", true, cb); return; } cb(r); }
+
   // ── Status ──────────────────────────────────────────────────────────────
   var statusEl, statusTimer;
   function flash(msg, persist) {
@@ -669,8 +695,10 @@
     if (!skipConfirm) {
       var label = el.tagName.toLowerCase();
       var preview = (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60);
-      if (!confirm('Remove this <' + label + '>' + (preview ? ' ("' + preview + '…")' : '') +
-                   ' and everything inside it?\n\nNothing goes live until you Publish — "Discard draft" undoes it.')) return;
+      askOk('Remove this <' + label + '>' + (preview ? ' ("' + preview + '…")' : '') +
+                   ' and everything inside it?\n\nNothing goes live until you Publish — "Discard draft" undoes it.',
+        function (ok) { if (ok) removeActive(el, true); });
+      return;
     }
     pushUndo();
     var eid = el.getAttribute("data-eid");
@@ -787,12 +815,14 @@
     return null;
   }
   function chooseImage(cb) {
-    var upload = confirm("OK = upload an image from your computer.\nCancel = paste an image URL instead.");
-    if (!upload) { var url = prompt("Paste an image URL:"); cb(url && url.trim()); return; }
+    askOk("OK = upload an image from your computer.\nCancel = paste an image URL instead.", function (upload) {
+    if (!upload) { ask("Paste an image URL:", "", function (url) { cb(url && url.trim()); }); return; }
     var inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
     inp.onchange = function () {
       var f = inp.files && inp.files[0]; if (!f) { cb(null); return; }
-      var pw = localStorage.getItem(PW_KEY) || prompt("Enter your dashboard password to upload:"); if (!pw) { cb(null); return; }
+      var saved = localStorage.getItem(PW_KEY);
+      if (saved) go(saved); else ask("Enter your dashboard password to upload:", "", function (p) { if (!p) { cb(null); return; } go(p); });
+      function go(pw) {
       var fr = new FileReader();
       fr.onload = function () {
         flash("Uploading image…", true);
@@ -803,8 +833,10 @@
           .catch(function () { alert("Upload network error."); cb(null); });
       };
       fr.readAsDataURL(f);
+      }
     };
     inp.click();
+    });
   }
   function doInsert(html, anchor) {
     pushUndo();
@@ -823,7 +855,7 @@
   }
   function addBlock(type) {
     if (type === "image") { chooseImage(function (url) { if (url) doInsert(blockHTML("image", url)); }); return; }
-    if (type === "video") { var u = prompt("Paste a YouTube or Vimeo link:"); if (!u) return; var e = toEmbed(u); if (!e) { alert("Couldn't read that video link."); return; } doInsert(blockHTML("video", e)); return; }
+    if (type === "video") { var anchorEl = activeEl; ask("Paste a YouTube or Vimeo link:", "", function (u) { if (!u) return; var e = toEmbed(u); if (!e) { alert("Couldn't read that video link."); return; } doInsert(blockHTML("video", e), anchorEl); }); return; }
     // A new FAQ must drop in after the whole FAQ item, not inside one (toggleFaq uses nextElementSibling).
     if (type === "faq") {
       var found = faqList();
@@ -872,13 +904,15 @@
   function deleteFaqItem(item) {
     if (!item) return;
     var preview = (item.textContent || "").replace(/\s+/g, " ").trim().slice(0, 50);
-    if (!confirm('Delete this FAQ' + (preview ? ' ("' + preview + '…")' : '') + '?\n\nNothing goes live until you Publish.')) return;
+    askOk('Delete this FAQ' + (preview ? ' ("' + preview + '…")' : '') + '?\n\nNothing goes live until you Publish.', function (ok) {
+    if (!ok) return;
     pushUndo();
     var eid = item.getAttribute("data-eid");
     if (!item.hasAttribute("data-ins") && eid) removedEids[eid] = true;
     if (item.parentNode) item.parentNode.removeChild(item);
     setActive(null); decorateFaqs();
     scheduleDraft(); flash("FAQ removed — Publish to make it live");
+    });
   }
   // A FAQ list is either the editor's own .faq-list of .faq-item divs, or a plain
   // container of <details> rows. Both get the same Duplicate / Delete / Add tools.
@@ -1384,7 +1418,7 @@
   }
   function hoverTargetFrom(node) {
     if (!node || !node.closest) return null;
-    if (node.closest(".jv-hover-tools, .jv-toolbar, .jv-launcher, .jv-addmenu, .jv-section-tools, .jv-faq-tools, .jv-faq-adder, .jv-inserter, .jv-actions, .jv-outline, .jv-outline-toggle, #jv-result")) return null;
+    if (node.closest(".jv-hover-tools, .jv-toolbar, .jv-launcher, .jv-addmenu, .jv-section-tools, .jv-faq-tools, .jv-faq-adder, .jv-inserter, .jv-actions, .jv-outline, .jv-outline-toggle, #jv-result, .jv-dlg")) return null;
     var img = node.closest(".transform-img");
     if (img) return { el: img, kind: "img" };
     var card = node.closest(".review-card, .testimonial-card, .plan-card, .pricing-card, .faq-item");
@@ -1527,11 +1561,13 @@
       var k = b.getAttribute("data-k");
       if (k === "popup") { applyAction(link, "popup"); closeActionMenu(); return; }
       if (k === "link") {
-        var u = prompt("Link to where?\n\nA full address (trtguy.com), a page on this site\n(pay.html), or an email address.", link.getAttribute("href") || "");
         closeActionMenu();
-        if (u === null) return;
-        u = normalizeUrl(u); if (!u) return;
-        applyAction(link, "link", u); return;
+        ask("Link to where?\n\nA full address (trtguy.com), a page on this site\n(pay.html), or an email address.", link.getAttribute("href") || "", function (u) {
+          if (u === null) return;
+          u = normalizeUrl(u); if (!u) return;
+          applyAction(link, "link", u);
+        });
+        return;
       }
       // scroll: replace the menu with the list of sections
       var choices = sectionChoices();
@@ -1614,8 +1650,8 @@
     if (!restoreSel()) { flash("Select some text first, then click Link"); return; }
     var existing = currentAnchor();
     if (!hasTextSelection() && !existing) { flash("Select the words you want to link"); return; }
-    var url = prompt("Link to where?\n\nA full address (trtguy.com), a page on this site (/pay.html),\nan anchor (#start) or an email address.",
-                     existing ? existing.getAttribute("href") || "" : "");
+    ask("Link to where?\n\nA full address (trtguy.com), a page on this site (/pay.html),\nan anchor (#start) or an email address.",
+                     existing ? existing.getAttribute("href") || "" : "", function (url) {
     if (url === null) return;                       // cancelled
     url = normalizeUrl(url);
     pushUndo();
@@ -1638,13 +1674,14 @@
     }
     scheduleDraft();
     flash("Linked to " + url);
+    });
   }
   // The hover 🔗 works on a whole button or link rather than a text selection.
   function editHref(el) {
     var a = el && el.closest ? (el.matches("a") ? el : el.closest("a") || el.querySelector("a")) : null;
     if (!a) { flash("That block isn't a link or a button"); return; }
-    var url = prompt("Where should this button go?\n\nA full address, a page on this site (/pay.html),\nan anchor (#start) or an email address.",
-                     a.getAttribute("href") || "");
+    ask("Where should this button go?\n\nA full address, a page on this site (/pay.html),\nan anchor (#start) or an email address.",
+                     a.getAttribute("href") || "", function (url) {
     if (url === null) return;
     url = normalizeUrl(url);
     if (!url) { flash("Nothing changed"); return; }
@@ -1657,6 +1694,7 @@
     markStyled(a);
     scheduleDraft();
     flash("Button now goes to " + url);
+    });
   }
 
   function buildHoverTools() {
@@ -1935,8 +1973,7 @@
       };
       // Save current draft first so nothing in-progress is lost on the reload.
       try { saveDraft(); } catch (e) {}
-      if (confirm("Switch to editing " + (want === "B" ? "Variant B" : "Control (A)") + "?\n\nYour current draft is saved. Each version is published separately.")) go();
-      else ui.variant.value = EDIT_VARIANT;
+      askOk("Switch to editing " + (want === "B" ? "Variant B" : "Control (A)") + "?\n\nYour current draft is saved. Each version is published separately.", function (ok) { if (ok) go(); else ui.variant.value = EDIT_VARIANT; });
     });
     ui.scope = bar.querySelector(".jv-scope");
     ui.scope.value = editScope;
@@ -2023,10 +2060,12 @@
     bar.querySelector(".jv-parent").addEventListener("click", selectParent);
     bar.querySelector(".jv-remove").addEventListener("click", function () { removeActive(); });
     bar.querySelector(".jv-synclive").addEventListener("click", function () {
-      if (!confirm("Reload the LIVE published version into the editor?\n\nThis throws away your current unpublished draft and starts fresh from what visitors see right now.")) return;
+      askOk("Reload the LIVE published version into the editor?\n\nThis throws away your current unpublished draft and starts fresh from what visitors see right now.", function (ok) {
+      if (!ok) return;
       try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
       var u = location.pathname + "?edit=1&fresh=1";
       location.href = u;
+      });
     });
     bar.querySelector(".jv-discard").addEventListener("click", discardDraft);
     bar.querySelector(".jv-publish").addEventListener("click", publish);
@@ -2096,7 +2135,7 @@
     document.addEventListener("focusin", function (e) { var el = e.target.closest && e.target.closest("[data-eid]"); if (el) setActive(el); });
     document.addEventListener("click", function (e) {
       if (!editMode) return;
-      if (e.target.closest && e.target.closest(".jv-toolbar, .jv-launcher, .jv-addmenu, .jv-faq-adder, .jv-faq-tools, .jv-hover-tools, .jv-section-tools, .jv-inserter, .jv-actions, .jv-outline, .jv-outline-toggle, .jv-preview-overlay")) return;
+      if (e.target.closest && e.target.closest(".jv-toolbar, .jv-launcher, .jv-addmenu, .jv-faq-adder, .jv-faq-tools, .jv-hover-tools, .jv-section-tools, .jv-inserter, .jv-actions, .jv-outline, .jv-outline-toggle, .jv-preview-overlay, .jv-dlg")) return;
       var clickable = e.target.closest && e.target.closest("a, button");
       // In-page nav links (href="#section") are left ALONE so the page's own nav /
       // smooth-scroll runs and you can jump between sections while editing. We also
@@ -2151,9 +2190,11 @@
   }
 
   function discardDraft() {
-    if (!confirm("Discard your unpublished draft and reload the live version?")) return;
+    askOk("Discard your unpublished draft and reload the live version?", function (ok) {
+    if (!ok) return;
     try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
     location.reload();
+    });
   }
 
   function showResult(msg, type) {
@@ -2169,7 +2210,10 @@
     // Sites flagged noAuth publish without a password — the server-side
     // publish_content() skips the check for these site keys, so never prompt.
     var pw = localStorage.getItem(PW_KEY) || "";
-    if (!pw && !cfg.noAuth) { pw = prompt("Enter your dashboard admin password to publish:"); if (!pw) return; }
+    if (!pw && !cfg.noAuth) { ask("Enter your dashboard admin password to publish:", "", function (p) { if (p) doPublish(p); }); return; }
+    doPublish(pw);
+  }
+  function doPublish(pw) {
     var btn = document.querySelector(".jv-publish");
     if (btn) { btn.disabled = true; btn.textContent = "Publishing…"; }
     fetch(endpointFor(activePage), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw, edits: snapshot() }) })
@@ -2295,11 +2339,12 @@
     if (vid) {
       e.preventDefault(); e.stopPropagation();
       var fr = vid.querySelector("iframe"); if (!fr) return;
-      var u = prompt("Paste the new YouTube or Vimeo link:", (fr.getAttribute("src") || "").replace("about:blank", ""));
+      ask("Paste the new YouTube or Vimeo link:", (fr.getAttribute("src") || "").replace("about:blank", ""), function (u) {
       if (!u) return;
       var emb = toEmbed(u); if (!emb) { alert("Couldn't read that video link."); return; }
       pushUndo();
       fr.setAttribute("src", emb); markAttr(fr); scheduleDraft();
+      });
       flash("Video swapped — Publish to make it live");
       return;
     }
