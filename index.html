@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* A/B TEST (VSL page vs mock with the extra sections). Each visitor is put in A or B once (kept in localStorage).
+   B is sent to /mock/ with the same link tags. ?ab=a / ?ab=b forces a version. The editor and previews never split. */
+(function () {
+  var q = new URLSearchParams(location.search), v = (q.get('ab') || '').toLowerCase(), MOCK = /\/mock\/?$/.test(location.pathname);
+  try {
+    if (v !== 'a' && v !== 'b') v = localStorage.getItem('jv_ab_apply') || '';
+    if (v !== 'a' && v !== 'b') v = Math.random() < 0.5 ? 'a' : 'b';
+    if (MOCK) v = 'b';
+    var tool = q.get('edit') === '1' || q.get('view') === 'preview' || window.top !== window.self;
+    if (!tool) localStorage.setItem('jv_ab_apply', v);
+    window.JV_AB = MOCK ? 'b' : (tool ? 'a' : v);
+    if (!MOCK && !tool && v === 'b') { document.documentElement.style.visibility = 'hidden'; location.replace('mock/' + location.search + location.hash); }
+  } catch (e) { window.JV_AB = MOCK ? 'b' : 'a'; }
+})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apply · Jacked Vegans</title>
@@ -22,6 +36,7 @@
   var q = new URLSearchParams(location.search);
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var KEY = q.get('jvtest') === '1' ? 'apply-test' : 'apply';
+  var THANKS = 'thanks/';
   var off = (local && KEY === 'apply') || window.top !== window.self || q.get('edit') === '1' || q.get('view') === 'preview';
   /* SOURCE (bio vs DM): utm_medium on the link. Remembered 30 days, so a visitor who comes back later
      without the tag still counts for the link that first brought them. Also exposed as window.jvApplySrc. */
@@ -42,7 +57,7 @@
     var tail = '&e=' + ev + '&v=' + encodeURIComponent(vid);
     UTMS.forEach(function (k) { if (utm[k]) tail += '&' + k + '=' + encodeURIComponent(utm[k]); });
     /* the funnel total, plus the same event under its source (apply-src-bio, apply-src-dm, ...) */
-    [API + '?p=' + KEY + tail, API + '?p=' + KEY + '-src-' + SRC + tail].forEach(function (u) {
+    [API + '?p=' + KEY + tail, API + '?p=' + KEY + '-src-' + SRC + tail, API + '?p=' + KEY + '-v' + (window.JV_AB || 'a') + tail].forEach(function (u) {
       if (!(navigator.sendBeacon && navigator.sendBeacon(u))) new Image().src = u;
     });
   }
@@ -57,7 +72,7 @@
     send('optin');
     try { if (Date.now() - (+localStorage.getItem('jv_sched') || 0) > 1800000) { window.jvTrack('Schedule', { content_name: 'Free consultation', content_category: SRC }); if (window.fbq) localStorage.setItem('jv_sched', Date.now()); } } catch (x) {}
     if (window.gtag) { gtag('event', 'book_call', { form: 'apply', source: SRC }); gtag('event', 'generate_lead', { form: 'apply', source: SRC }); }
-    setTimeout(function () { location.href = 'thanks/' + (q.get('jvtest') === '1' ? '?jvtest=1' : ''); }, 1200);
+    setTimeout(function () { location.href = THANKS + (q.get('jvtest') === '1' ? '?jvtest=1' : ''); }, 1200);
   });
 })();
 </script>
@@ -1044,7 +1059,7 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.c
 var sticky = document.getElementById('sticky'), heroGone = false, bookVisible = false;
 function upd(){ sticky.classList.toggle('show', heroGone && !bookVisible); }
 if ('IntersectionObserver' in window) {
-  new IntersectionObserver(function (es) { heroGone = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; upd(); }).observe(document.getElementById('hero-cta'));
+  new IntersectionObserver(function (es) { heroGone = es[0].intersectionRatio < 0.99; upd(); }, { threshold: [0, 0.99, 1] }).observe(document.getElementById('hero-cta'));
   new IntersectionObserver(function (es) { bookVisible = es[0].isIntersecting; upd(); }).observe(document.getElementById('apply'));
 }
 </script>

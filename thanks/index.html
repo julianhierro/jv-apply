@@ -23,6 +23,8 @@ try { if (Date.now() - (+localStorage.getItem('jv_sched') || 0) > 1800000) { var
   try { var o = JSON.parse(localStorage.getItem('jv_apply_src') || '{}'); if (o.ts && Date.now() - o.ts < 30 * 864e5) src = (o.utm_medium || o.utm_source || 'direct').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 30); } catch (e) {}
   var u2 = 'https://jv-dashboard-chi.vercel.app/api/pageview?p=' + key + '-src-' + src + '&e=view&v=' + encodeURIComponent(vid);
   if (!(navigator.sendBeacon && navigator.sendBeacon(u2))) new Image().src = u2;
+  var ab = ''; try { ab = localStorage.getItem('jv_ab_apply') || ''; } catch (e) {}
+  if (ab === 'a' || ab === 'b') { var u3 = 'https://jv-dashboard-chi.vercel.app/api/pageview?p=' + key + '-v' + ab + '&e=view&v=' + encodeURIComponent(vid); if (!(navigator.sendBeacon && navigator.sendBeacon(u3))) new Image().src = u3; }
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
