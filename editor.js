@@ -468,8 +468,11 @@
     document.body.appendChild(w);
     setTimeout(function () { (inp || w.querySelector(".jv-dlg-ok")).focus(); if (inp) inp.select(); }, 0);
   }
-  function ask(msg, def, cb) { var r; try { r = window.prompt(msg, def == null ? "" : def); } catch (e) { jvDialog(msg, def, false, cb); return; } cb(r); }
-  function askOk(msg, cb) { var r; try { r = window.confirm(msg); } catch (e) { jvDialog(msg, "", true, cb); return; } cb(r); }
+  // Always the in-page dialog: some browsers (the Claude desktop browser pane) silently return null from
+  // prompt()/confirm() instead of throwing, which made Publish quietly do nothing.
+  function ask(msg, def, cb) { jvDialog(msg, def, false, cb); }
+  function askOk(msg, cb) { jvDialog(msg, "", true, cb); }
+  function jvNote(msg) { jvDialog(msg, "", true, function () {}); }
 
   // ── Status ──────────────────────────────────────────────────────────────
   var statusEl, statusTimer;
@@ -836,8 +839,8 @@
         fetch(UPLOAD, { method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ password: pw, filename: f.name, contentType: f.type, dataBase64: fr.result }) })
           .then(function (r) { return r.json(); })
-          .then(function (d) { if (d && d.url) { localStorage.setItem(PW_KEY, pw); cb(d.url); } else { alert("Upload failed: " + ((d && d.error) || "unknown")); cb(null); } })
-          .catch(function () { alert("Upload network error."); cb(null); });
+          .then(function (d) { if (d && d.url) { localStorage.setItem(PW_KEY, pw); cb(d.url); } else { jvNote("Upload failed: " + ((d && d.error) || "unknown")); cb(null); } })
+          .catch(function () { jvNote("Upload network error."); cb(null); });
       };
       fr.readAsDataURL(f);
       }
@@ -862,7 +865,7 @@
   }
   function addBlock(type) {
     if (type === "image") { chooseImage(function (url) { if (url) doInsert(blockHTML("image", url)); }); return; }
-    if (type === "video") { var anchorEl = activeEl; ask("Paste a YouTube or Vimeo link:", "", function (u) { if (!u) return; var e = toEmbed(u); if (!e) { alert("Couldn't read that video link."); return; } doInsert(blockHTML("video", e), anchorEl); }); return; }
+    if (type === "video") { var anchorEl = activeEl; ask("Paste a YouTube or Vimeo link:", "", function (u) { if (!u) return; var e = toEmbed(u); if (!e) { jvNote("Couldn't read that video link."); return; } doInsert(blockHTML("video", e), anchorEl); }); return; }
     // A new FAQ must drop in after the whole FAQ item, not inside one (toggleFaq uses nextElementSibling).
     if (type === "faq") {
       var found = faqList();
@@ -2348,7 +2351,7 @@
       var fr = vid.querySelector("iframe"); if (!fr) return;
       ask("Paste the new YouTube or Vimeo link:", (fr.getAttribute("src") || "").replace("about:blank", ""), function (u) {
       if (!u) return;
-      var emb = toEmbed(u); if (!emb) { alert("Couldn't read that video link."); return; }
+      var emb = toEmbed(u); if (!emb) { jvNote("Couldn't read that video link."); return; }
       pushUndo();
       fr.setAttribute("src", emb); markAttr(fr); scheduleDraft();
       });
