@@ -87,10 +87,11 @@ section.alt{background:var(--soft)}
 .top img{height:150px;width:auto}
 
 /* hero */
-.hero{text-align:center;padding:34px 0 44px}
+.hero{text-align:center;padding-top:34px;padding-bottom:44px}
 .pill{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
 .pill:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-right:8px;vertical-align:1px}
 h1{font-size:36px;line-height:1.1;font-weight:900;margin:0 0 16px}
+.subhead{font-size:20px;line-height:1.4;font-weight:700;color:var(--ink);margin:0 auto 12px;max-width:640px}
 .sub{font-size:18px;line-height:1.45;color:var(--muted);font-weight:500;margin:0 auto 26px;max-width:580px}
 .tp{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin-bottom:22px;color:var(--ink)}
 .tp-stars{display:inline-flex;gap:2px}
@@ -251,9 +252,10 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:26px 20px 90p
 /* ── phones: tighter, shorter page (no copy changes) ── */
 @media (max-width:640px){
   section{padding:40px 0}
-  .hero{padding:18px 0 28px}
+  .hero{padding-top:18px;padding-bottom:28px}
   .pill{font-size:11.5px;padding:5px 12px;margin-bottom:12px}
   h1{font-size:28px;line-height:1.12;margin-bottom:10px}
+  .subhead{font-size:17px;margin-bottom:8px}
   .sub{font-size:16px;margin-bottom:14px}
   .tp{margin-bottom:14px}
   h2{font-size:25px}
@@ -266,7 +268,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:26px 20px 90p
   .pillar .n{font-size:22px}
   .pillar h3{font-size:16px}
   .pillar p{font-size:13px;line-height:1.45}
-  .coach img{aspect-ratio:5/4}
+  .coach img{aspect-ratio:auto;height:auto;max-height:460px}
   .coach-body{padding:18px}
   .coach h3{font-size:22px}
   .coach-body.cl > p:first-of-type{max-height:7.4em;margin-bottom:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
@@ -291,7 +293,7 @@ body.jv-editing .sticky small{display:block}
 
 @media (min-width:760px){
   .top{height:110px}.top img{height:230px}
-  .hero{padding:56px 0 64px}
+  .hero{padding-top:56px;padding-bottom:64px}
   h1{font-size:54px}
   .sub{font-size:20px}
   h2{font-size:36px}
@@ -313,7 +315,7 @@ body.jv-editing .sticky small{display:block}
   footer{padding-bottom:100px}
 }
 </style>
-<script>window.JV_BAKED_AT="2026-12-10T21:48:01.541228+00:00";</script>
+<script>window.JV_BAKED_AT="2026-12-12T15:39:14.816162+00:00";</script>
 <script>window.JV_EDITOR_EARLY={ site:"jv-apply", page:1, pwKey:"jv", api:"https://jv-dashboard-chi.vercel.app/api/content" };</script>
 <style>html.jv-hold body,html.jv-pending body{visibility:hidden}</style>
 <script>
@@ -366,7 +368,8 @@ body.jv-editing .sticky small{display:block}
   <div class="hero wrap">
     <div class="pill">For Vegan Looking To Build Muscle, Get Strong, And Get Lean</div>
     <h1>Lose 10-40 lbs of Fat, Build Muscle, Tone Up And Get Fit On A 100% Plant-Based Diet</h1>
-    <p class="sub">Helping Skinny Fat &amp; Overweight Vegans Lose Fat, Build Muscle, Tone Up and Get Lean</p>
+    <p class="subhead" data-eid="subhead">We're looking for 6 vegans who want to get in the best shape of their life within the next 6 months on a plant-based diet.</p>
+    <p class="sub" hidden>Helping Skinny Fat &amp; Overweight Vegans Lose Fat, Build Muscle, Tone Up and Get Lean</p>
     <div class="tp"><span class="tp-stars" aria-label="5 stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span> Excellent · TrustScore 4.7</div>
     <div class="vsl"><button type="button" class="vfac" data-src="https://www.youtube.com/embed/ik3Q8tbLM6M?rel=0" aria-label="Play: Jacked Vegans coaching video"><img data-noedit src="assets/videos/yik3Q8tbLM6M.webp" width="960" height="540" alt="" fetchpriority="high"><span data-noedit class="vplay" aria-hidden="true"></span></button></div>
     <p class="vsl-cap">▶ Watch the video</p>
@@ -728,14 +731,7 @@ body.jv-editing .sticky small{display:block}
         <p class="quiet">Please be in a quiet place, we will give you our full attention, and we expect the same.</p>
       </div>
       <div class="book" id="book">
-        <iframe src="https://api.leadconnectorhq.com/widget/booking/50ijSSNi2vbQovWICfIs" loading="lazy" allow="payment" style="width:100%;border:none;overflow:hidden;" scrolling="no" id="KG3E83VXn6Q99e61NHoS_apply" title="Book a free 20 min call"></iframe>
-<script>/* hand the visitor's UTMs to the GHL calendar: the booked contact's Attribution then shows utm_medium = bio / dm */
-(function () { try {
-  var u = (window.jvApplySrc || {}).utm || {}, f = document.getElementById('KG3E83VXn6Q99e61NHoS_apply'), p = [];
-  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (u[k]) p.push(k + '=' + encodeURIComponent(u[k])); });
-  if (f && p.length) f.src = f.getAttribute('src') + '?' + p.join('&');
-} catch (e) {} })();
-</script>
+        <iframe src="https://api.leadconnectorhq.com/widget/booking/50ijSSNi2vbQovWICfIs" allow="payment" style="width:100%;border:none;overflow:hidden;" scrolling="no" id="KG3E83VXn6Q99e61NHoS_apply" title="Book a free 20 min call"></iframe>
       </div>
     </div>
   </section>
@@ -870,7 +866,7 @@ body.jv-editing .sticky small{display:block}
     l.rel = "stylesheet"; l.href = "editor.css?v=4";
     document.head.appendChild(l);
     var s = document.createElement("script");
-    s.src = "editor.js?v=7";
+    s.src = "editor.js?v=8";
     document.body.appendChild(s);
     document.querySelectorAll(".faq details").forEach(function (d) { d.open = true; });
     return;
@@ -898,7 +894,7 @@ body.jv-editing .sticky small{display:block}
       else if (e.eid) patches.push(e);
     });
     patches.forEach(function (e) {
-      var el = byEid(e.eid); if (!el) return;
+      var el = byEid(e.eid); if (!el || el.querySelector('iframe')) return;
       if (typeof e.html === "string") el.innerHTML = e.html;
       if (typeof e.style === "string") el.setAttribute("style", e.style);
     });
@@ -912,7 +908,11 @@ body.jv-editing .sticky small{display:block}
     });
     reorders.forEach(function (e) {
       var c = byEid(e.eid); if (!c || !Array.isArray(e.order)) return;
-      e.order.forEach(function (id) { var ch = byEid(id); if (ch && ch.parentElement === c) c.appendChild(ch); });
+      var kids = e.order.map(byEid).filter(function (ch) { return ch && ch.parentElement === c; });
+      var marks = Array.prototype.filter.call(c.children, function (ch) { return kids.indexOf(ch) > -1; })
+        .map(function (ch) { var m = document.createComment(''); c.insertBefore(m, ch); return m; });
+      kids.forEach(function (ch, i) { c.insertBefore(ch, marks[i]); });
+      marks.forEach(function (m) { m.parentNode.removeChild(m); });
     });
     attrs.forEach(function (e) {
       var el = byEid(e.eid); if (!el) return;
@@ -978,6 +978,15 @@ document.querySelectorAll('.cta').forEach(function (a) {
   a.addEventListener('click', function () { if (window.gtag) gtag('event', 'book_call_click', { form: 'apply', where: a.dataset.where }); });
 });
 
+
+// hand the visitor's UTMs to the GHL calendar: the booked contact's Attribution then shows utm_medium = bio / dm
+function utmCal() { try {
+  var u = (window.jvApplySrc || {}).utm || {}, f = document.getElementById('KG3E83VXn6Q99e61NHoS_apply'), p = [];
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (u[k]) p.push(k + '=' + encodeURIComponent(u[k])); });
+  if (f && p.length && (f.getAttribute('src') || '').indexOf('utm_') < 0) f.src = f.getAttribute('src').split('?')[0] + '?' + p.join('&');
+} catch (e) {} }
+utmCal();
+(window.__jvFresh || Promise.resolve()).then(function () { setTimeout(utmCal, 60); });
 
 // VSL video: comes from the editable "VSL video link" (data-eid="vsl-video", shown only in the editor).
 // Paste any YouTube or Vimeo link there and publish; the player and its thumbnail follow it.

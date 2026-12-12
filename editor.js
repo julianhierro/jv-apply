@@ -277,6 +277,7 @@
     patches.forEach(function (it) {
       try {
         var el = byEid(it.eid); if (!el) return;
+        if (el.querySelector("iframe")) return;   // live embeds (calendar) are never restored from a snapshot
         if (typeof it.html === "string") el.innerHTML = it.html;
         if (typeof it.style === "string") {
           el.setAttribute("style", it.style);
@@ -314,7 +315,12 @@
     reorders.forEach(function (it) {
       var c = byEid(it.eid); if (!c || !Array.isArray(it.order)) return;
       reorderedContainers[it.eid] = true;
-      it.order.forEach(function (cid) { var ch = byEid(cid); if (ch && ch.parentElement === c) c.appendChild(ch); });
+      // fill the listed children's own slots in the saved order; anything added since (unlisted) stays where it is
+      var kids = it.order.map(byEid).filter(function (ch) { return ch && ch.parentElement === c; });
+      var marks = Array.prototype.filter.call(c.children, function (ch) { return kids.indexOf(ch) > -1; })
+        .map(function (ch) { var m = document.createComment(""); c.insertBefore(m, ch); return m; });
+      kids.forEach(function (ch, i) { c.insertBefore(ch, marks[i]); });
+      marks.forEach(function (m) { m.parentNode.removeChild(m); });
     });
     // 4) removals last
     removals.forEach(function (eid) { removedEids[eid] = true; var el = byEid(eid); if (el && el.parentNode) el.parentNode.removeChild(el); });
@@ -342,6 +348,7 @@
     var arr = [];
     editable().forEach(function (el) {
       if (inIns(el)) return;
+      if (el.querySelector("iframe")) return;   // never snapshot a live embed's runtime state
       arr.push({ eid: el.getAttribute("data-eid"), html: normNbsp(el.innerHTML), style: cleanStyle(el) });
     });
     // Attributes (href, target, data-buy…) are not part of innerHTML when the
