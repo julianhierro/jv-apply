@@ -23,14 +23,28 @@
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var KEY = q.get('jvtest') === '1' ? 'apply-test' : 'apply';
   var off = (local && KEY === 'apply') || window.top !== window.self || q.get('edit') === '1' || q.get('view') === 'preview';
+  /* SOURCE (bio vs DM): utm_medium on the link. Remembered 30 days, so a visitor who comes back later
+     without the tag still counts for the link that first brought them. Also exposed as window.jvApplySrc. */
+  var UTMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var utm = {};
+  try {
+    var got = {}, any = false;
+    UTMS.forEach(function (k) { if (q.get(k)) { got[k] = q.get(k).slice(0, 100); any = true; } });
+    if (any) { got.ts = Date.now(); localStorage.setItem('jv_apply_src', JSON.stringify(got)); utm = got; }
+    else { var old = JSON.parse(localStorage.getItem('jv_apply_src') || '{}'); if (old.ts && Date.now() - old.ts < 30 * 864e5) utm = old; }
+  } catch (e) {}
+  var SRC = (utm.utm_medium || (utm.utm_source ? utm.utm_source : 'direct')).toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 30) || 'direct';
+  window.jvApplySrc = { src: SRC, utm: utm };
   var vid = '';
   try { vid = localStorage.getItem('jv_vid') || ''; if (!vid) { vid = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem('jv_vid', vid); } } catch (e) {}
   function send(ev) {
     if (off) return;
-    var u = API + '?p=' + KEY + '&e=' + ev + '&v=' + encodeURIComponent(vid);
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (q.get(k)) u += '&' + k + '=' + encodeURIComponent(q.get(k)); });
-    if (navigator.sendBeacon && navigator.sendBeacon(u)) return;
-    new Image().src = u;
+    var tail = '&e=' + ev + '&v=' + encodeURIComponent(vid);
+    UTMS.forEach(function (k) { if (utm[k]) tail += '&' + k + '=' + encodeURIComponent(utm[k]); });
+    /* the funnel total, plus the same event under its source (apply-src-bio, apply-src-dm, ...) */
+    [API + '?p=' + KEY + tail, API + '?p=' + KEY + '-src-' + SRC + tail].forEach(function (u) {
+      if (!(navigator.sendBeacon && navigator.sendBeacon(u))) new Image().src = u;
+    });
   }
   send('view');
   var booked = false;
@@ -41,8 +55,8 @@
     if (!ok) return;
     booked = true;
     send('optin');
-    try { if (Date.now() - (+localStorage.getItem('jv_sched') || 0) > 1800000) { window.jvTrack('Schedule', { content_name: 'Free consultation' }); if (window.fbq) localStorage.setItem('jv_sched', Date.now()); } } catch (x) {}
-    if (window.gtag) { gtag('event', 'book_call', { form: 'apply' }); gtag('event', 'generate_lead', { form: 'apply' }); }
+    try { if (Date.now() - (+localStorage.getItem('jv_sched') || 0) > 1800000) { window.jvTrack('Schedule', { content_name: 'Free consultation', content_category: SRC }); if (window.fbq) localStorage.setItem('jv_sched', Date.now()); } } catch (x) {}
+    if (window.gtag) { gtag('event', 'book_call', { form: 'apply', source: SRC }); gtag('event', 'generate_lead', { form: 'apply', source: SRC }); }
     setTimeout(function () { location.href = 'thanks/' + (q.get('jvtest') === '1' ? '?jvtest=1' : ''); }, 1200);
   });
 })();
@@ -712,6 +726,13 @@ body.jv-editing .sticky small{display:block}
       </div>
       <div class="book" id="book">
         <iframe src="https://api.leadconnectorhq.com/widget/booking/50ijSSNi2vbQovWICfIs" loading="lazy" allow="payment" style="width:100%;border:none;overflow:hidden;" scrolling="no" id="KG3E83VXn6Q99e61NHoS_apply" title="Book a free 20 min call"></iframe>
+<script>/* hand the visitor's UTMs to the GHL calendar: the booked contact's Attribution then shows utm_medium = bio / dm */
+(function () { try {
+  var u = (window.jvApplySrc || {}).utm || {}, f = document.getElementById('KG3E83VXn6Q99e61NHoS_apply'), p = [];
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (u[k]) p.push(k + '=' + encodeURIComponent(u[k])); });
+  if (f && p.length) f.src = f.getAttribute('src') + '?' + p.join('&');
+} catch (e) {} })();
+</script>
       </div>
     </div>
   </section>

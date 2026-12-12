@@ -8,7 +8,7 @@
 <link rel="icon" href="../assets/icon.jpg">
 <script src="../assets/pixel.js?v=1"></script>
 <script>/* Schedule fallback: when the calendar redirects here on its own, the apply page never fired it. At most once per 30 min per browser, so it is never double-counted but a later rebooking still counts. */
-try { if (Date.now() - (+localStorage.getItem('jv_sched') || 0) > 1800000) { window.jvTrack('Schedule', { content_name: 'Free consultation' }); if (window.fbq) localStorage.setItem('jv_sched', Date.now()); } } catch (x) {}</script>
+try { if (Date.now() - (+localStorage.getItem('jv_sched') || 0) > 1800000) { var __s = 'direct'; try { var __o = JSON.parse(localStorage.getItem('jv_apply_src') || '{}'); if (__o.ts && Date.now() - __o.ts < 30 * 864e5) __s = (__o.utm_medium || __o.utm_source || 'direct').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 30); } catch (y) {} window.jvTrack('Schedule', { content_name: 'Free consultation', content_category: __s }); if (window.fbq) localStorage.setItem('jv_sched', Date.now()); } } catch (x) {}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7F1M0GV15Y"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7F1M0GV15Y');</script>
 <script>
@@ -19,6 +19,10 @@ try { if (Date.now() - (+localStorage.getItem('jv_sched') || 0) > 1800000) { win
   var key = q.get('jvtest') === '1' ? 'apply-thanks-test' : 'apply-thanks';
   var u = 'https://jv-dashboard-chi.vercel.app/api/pageview?p=' + key + '&e=view&v=' + encodeURIComponent(vid);
   if (!(navigator.sendBeacon && navigator.sendBeacon(u))) new Image().src = u;
+  var src = 'direct';
+  try { var o = JSON.parse(localStorage.getItem('jv_apply_src') || '{}'); if (o.ts && Date.now() - o.ts < 30 * 864e5) src = (o.utm_medium || o.utm_source || 'direct').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 30); } catch (e) {}
+  var u2 = 'https://jv-dashboard-chi.vercel.app/api/pageview?p=' + key + '-src-' + src + '&e=view&v=' + encodeURIComponent(vid);
+  if (!(navigator.sendBeacon && navigator.sendBeacon(u2))) new Image().src = u2;
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
