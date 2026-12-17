@@ -517,7 +517,7 @@ body.jv-editing .sticky small{display:block}
           </div>
         </div>
       </div>
-      <p class="center" style="text-align:center;margin:26px 0 0"><a class="btn cta" href="#apply" data-where="roadmap">Start Your Journey →</a></p>
+      <p class="center" style="text-align:center;margin:26px 0 0"><a class="btn cta" href="#apply" data-where="roadmap-old" hidden>Start Your Journey →</a><a class="btn cta" href="#apply" data-where="roadmap" data-eid="cta-roadmap">Book a free 20-minute call →</a></p>
     </div>
   </section>
 
@@ -834,14 +834,15 @@ body.jv-editing .sticky small{display:block}
   <section class="final">
     <div class="wrap">
       <h2>Whatever's been holding you back — we've built a system that works around it.</h2>
-      <a class="btn cta" href="#apply" data-where="final">Book a free 20 min call →</a>
+      <a class="btn cta" href="#apply" data-where="final-old" hidden>Book a free 20 min call →</a><a class="btn cta" href="#apply" data-where="final" data-eid="cta-final">Book a free 20-minute call →</a>
     </div>
   </section>
 </main>
 
 <footer>© 2026 Jacked Vegans. All rights reserved.<br>Science-based plant-powered coaching for real results.</footer>
 
-<div class="sticky" id="sticky"><small>Helping Vegans Get Lean And Strong</small><a class="btn cta" href="#apply" data-where="sticky">Apply Now →</a></div>
+<div class="sticky" hidden><small>Helping Vegans Get Lean And Strong</small><a class="btn cta" href="#apply" data-where="sticky-old">Apply Now →</a></div>
+<div class="sticky" id="sticky" data-eid="sticky2"><small data-eid="sticky2-text">Helping Vegans Get Lean And Strong</small><a class="btn cta" href="#apply" data-where="sticky" data-eid="sticky2-cta">Book a free 20-minute call →</a></div>
 <div class="lb" id="lb" data-noedit><img id="lb-img" alt=""></div>
 
 <script>window.JV_EDITOR={ site:"jv-apply", page:1, pwKey:"jv", api:"https://jv-dashboard-chi.vercel.app/api/content" };</script>
