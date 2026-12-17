@@ -329,6 +329,12 @@ body.jv-editing .sticky small{display:block}
   .sticky .btn{width:auto;min-width:300px}
   footer{padding-bottom:100px}
 }
+.under-cta{font-size:15px;color:var(--muted,#555);margin:10px 0 0;text-align:center}
+.sf{text-align:center}.sf h2{margin-bottom:22px}
+.sf-list{list-style:none;padding:0;margin:0 auto 26px;max-width:680px;text-align:left;display:grid;gap:12px}
+.sf-list li{position:relative;padding:14px 16px 14px 46px;background:#fff;border:1px solid #e6e6e6;border-radius:12px;font-size:17px;line-height:1.45}
+.sf-list li:before{content:"✓";position:absolute;left:16px;top:13px;color:var(--g);font-weight:800}
+.sf-close{font-size:19px;font-weight:700;max-width:640px;margin:0 auto 22px;line-height:1.4}
 </style>
 <script>window.JV_BAKED_AT="2026-12-12T15:39:14.816162+00:00";</script>
 <script>window.JV_EDITOR_EARLY={ site:"jv-apply", page:1, pwKey:"jv", api:"https://jv-dashboard-chi.vercel.app/api/content" };</script>
@@ -381,16 +387,44 @@ body.jv-editing .sticky small{display:block}
 <main>
   <!-- HERO -->
   <div class="hero wrap">
-    <div class="pill">For Vegan Looking To Build Muscle, Get Strong, And Get Lean</div>
-    <h1>Lose 10-40 lbs of Fat, Build Muscle, Tone Up And Get Fit On A 100% Plant-Based Diet</h1>
-    <p class="subhead" data-eid="subhead">We're looking for 6 vegans who want to get in the best shape of their life within the next 6 months on a plant-based diet.</p>
+    <div class="pill" data-eid="h2-eyebrow" style="font-size:14px;font-weight:700">For vegans who want to stop the yo-yo cycle</div>
+    <h1 data-eid="h2-headline" style="font-size:30px">Get toned, lean and strong on a high-protein plant-based diet and finally stay consistent.</h1>
+    <p class="subhead" data-eid="h2-sub">You’re not a beginner. You’ve counted macros and you’ve trained before, maybe you even worked with a coach or trainer in the past. Then life got busy, you fell off, and you had no one in your corner. Here, a vegan coach builds your plans and holds you accountable every day, so one bad week doesn't turn into a month.</p>
+    <div class="pill" hidden>For Vegan Looking To Build Muscle, Get Strong, And Get Lean</div>
+    <h1 hidden>Lose 10-40 lbs of Fat, Build Muscle, Tone Up And Get Fit On A 100% Plant-Based Diet</h1>
+    <p class="subhead" data-eid="subhead" hidden>We're looking for 6 vegans who want to get in the best shape of their life within the next 6 months on a plant-based diet.</p>
     <p class="sub" hidden>Helping Skinny Fat &amp; Overweight Vegans Lose Fat, Build Muscle, Tone Up and Get Lean</p>
     <div class="tp"><span class="tp-stars" aria-label="5 stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span> Excellent · TrustScore 4.7</div>
     <div class="vsl"><button type="button" class="vfac" data-src="https://www.youtube.com/embed/ik3Q8tbLM6M?rel=0" aria-label="Play: Jacked Vegans coaching video"><img data-noedit src="assets/videos/yik3Q8tbLM6M.webp" width="960" height="540" alt="" fetchpriority="high"><span data-noedit class="vplay" aria-hidden="true"></span></button></div>
     <p class="vsl-cap">▶ Watch the video</p>
     <a class="vsl-link" data-eid="vsl-video" href="https://www.youtube.com/watch?v=ik3Q8tbLM6M">🎬 VSL video link: click here to change the video</a>
-    <a class="btn cta" id="hero-cta" href="#apply" data-where="hero">Apply Now <span>→</span></a>
+    <a class="btn cta" href="#apply" data-where="hero-old" hidden>Apply Now <span>→</span></a>
+    <a class="btn cta" id="hero-cta" href="#apply" data-where="hero" data-eid="h2-cta">Book a free 20-minute call →</a>
+    <p class="under-cta" data-eid="h2-under">A quick call to see if we’re a good fit.</p>
   </div>
+
+    <!-- SOUND FAMILIAR (explicit eids: does not shift the editor's auto ids) -->
+  <section class="sf" data-eid="sf">
+    <div class="wrap" data-eid="sf-wrap">
+      <h2 data-eid="sf-h">Any of these sound familiar?</h2>
+      <ul class="sf-list" data-eid="sf-list">
+        <li data-eid="sf-i1">You do great for a few weeks. Then work, kids or one bad evening knocks you off, and you’re back to starting and quitting.</li>
+        <li data-eid="sf-i2">You’re in your late 30s and 40s and what worked when you were younger doesn’t work anymore.</li>
+        <li data-eid="sf-i3">You don't know if you're getting enough protein, and you don't want to live on shakes.</li>
+        <li data-eid="sf-i4">You’ve tried researching what to do, but there’s so much contradictory advice that you end up even more confused.</li>
+        <li data-eid="sf-i5">You’re good all day. Then 9pm hits and cravings take control.</li>
+        <li data-eid="sf-i6">By the time you’re home from work you’re too tired to cook, so dinner is whatever’s fastest.</li>
+        <li data-eid="sf-i7">People keep telling you that you look unhealthy “because you're vegan”.</li>
+        <li data-eid="sf-i8">Your last trainer said that you had to eat animals to be able to build muscle, and they gave you a meal plan and told you to figure out the protein part yourself.</li>
+        <li data-eid="sf-i9">You want to prove to your friends and family that you can be healthy, lean, and strong on a plant-based diet.</li>
+        <li data-eid="sf-i10">You want to feel strong and confident in your own body again.</li>
+        <li data-eid="sf-i11">You want to do your first pull-up, or your first set of pull-ups.</li>
+        <li data-eid="sf-i12">You train, but you still can’t see muscle.</li>
+      </ul>
+      <p class="sf-close" data-eid="sf-close">If you nodded at any of these, you've been doing this alone for too long. We build your plan with you, keep you on it, and teach you to do it yourself for life.</p>
+      <a class="btn cta" href="#apply" data-where="familiar" data-eid="sf-cta">Book a free 20-minute call →</a>
+    </div>
+  </section>
 
   <!-- STATS STRIP -->
   <div class="strip">
