@@ -107,6 +107,7 @@ section.alt{background:var(--soft)}
 .pill:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-right:8px;vertical-align:1px}
 h1{font-size:36px;line-height:1.1;font-weight:900;margin:0 0 16px}
 .subhead{font-size:20px;line-height:1.4;font-weight:700;color:var(--ink);margin:0 auto 12px;max-width:640px}
+.hero .subhead.after-cta{font-size:16px;line-height:1.55;font-weight:400;color:var(--muted);margin:18px auto 0;max-width:560px}
 .sub{font-size:18px;line-height:1.45;color:var(--muted);font-weight:500;margin:0 auto 26px;max-width:580px}
 .tp{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin-bottom:22px;color:var(--ink)}
 .tp-stars{display:inline-flex;gap:2px}
@@ -390,7 +391,6 @@ body.jv-editing .sticky small{display:block}
   <div class="hero wrap">
     <div class="pill" data-eid="h2-eyebrow" style="font-size:14px;font-weight:700">For vegans who want to stop the yo-yo cycle</div>
     <h1 data-eid="h2-headline" style="font-size:30px">Get toned, lean and strong on a high-protein plant-based diet and finally stay consistent.</h1>
-    <p class="subhead" data-eid="h2-sub">You’re not a beginner. You’ve counted macros and you’ve trained before, maybe you even worked with a coach or trainer in the past. Then life got busy, you fell off, and you had no one in your corner. Here, a vegan coach builds your plans and holds you accountable every day, so one bad week doesn't turn into a month.</p>
     <div class="pill" hidden>For Vegan Looking To Build Muscle, Get Strong, And Get Lean</div>
     <h1 hidden>Lose 10-40 lbs of Fat, Build Muscle, Tone Up And Get Fit On A 100% Plant-Based Diet</h1>
     <p class="subhead" data-eid="subhead" hidden>We're looking for 6 vegans who want to get in the best shape of their life within the next 6 months on a plant-based diet.</p>
@@ -402,9 +402,35 @@ body.jv-editing .sticky small{display:block}
     <a class="btn cta" href="#apply" data-where="hero-old" hidden>Apply Now <span>→</span></a>
     <a class="btn cta" id="hero-cta" href="#apply" data-where="hero" data-eid="h2-cta">Book a free 20-minute call →</a>
     <p class="under-cta" data-eid="h2-under">A quick call to see if we’re a good fit.</p>
+    <p class="subhead after-cta" data-eid="h2-sub">You’re not a beginner. You’ve counted macros and you’ve trained before, maybe you even worked with a coach or trainer in the past. Then life got busy, you fell off, and you had no one in your corner. Here, a vegan coach builds your plans and holds you accountable every day, so one bad week doesn't turn into a month.</p>
   </div>
 
-    <!-- SOUND FAMILIAR (explicit eids: does not shift the editor's auto ids) -->
+    <!-- CLIENT RESULTS (moved under the first button; data-noedit so editor ids do not shift; original kept hidden below) -->
+  <section class="results-top" data-noedit>
+    <div class="wrap wide">
+      <h2><span class="hl">Client Results. You're Next!</span></h2>
+      <div class="results">
+        <article class="rc">
+          <img src="https://res.cloudinary.com/di7vjwfde/image/upload/f_auto,q_auto,w_700/v1772449435/Screenshot_2026-02-02_at_1.34.41_PM_nbpkqy.png" alt="Kyma transformation" loading="lazy">
+          <div class="rc-body"><div class="tag">Kyma · Pro Bikini Card earned</div><h3>46 years old in menopause transformed her body and earned bikini pro card (while working 70 hours per week)</h3><p>Married · Working 60–70+ hrs/week · Navigating menopause · Only vegan in her circle</p></div>
+        </article>
+        <article class="rc">
+          <img src="https://res.cloudinary.com/di7vjwfde/image/upload/f_auto,q_auto,w_700/v1772449623/Screenshot_2024-07-05_at_12.48.28_PM_pn0x5z.png" alt="Chris transformation" loading="lazy">
+          <div class="rc-body"><div class="tag">Chris · 151 lbs (−64 lbs)</div><h3>Chris Lost 65 Pounds and Built His Dream Physique — Working Full Time As a Developer and Single Dad of Two</h3><p>40 yrs old · Single dad of 2 · 215 lbs → 151 lbs · 9-month transformation</p></div>
+        </article>
+        <article class="rc">
+          <img src="https://res.cloudinary.com/di7vjwfde/image/upload/f_auto,q_auto,w_700/v1772449455/Screenshot_2026-02-08_at_5.12.02_PM_a1veft.png" alt="Liz transformation" loading="lazy">
+          <div class="rc-body"><div class="tag">Liz · 100+ lbs lost</div><h3>Liz Lost Over 100 Pounds and Stepped on a Bodybuilding Stage — After Years of Yo-Yo Dieting</h3><p>Full-time professional · 264 lbs → 161 lbs on stage · 100+ lbs lost · First-time competitor</p></div>
+        </article>
+        <article class="rc">
+          <img src="https://res.cloudinary.com/di7vjwfde/image/upload/f_auto,q_auto,w_700/v1772449588/Screenshot_2024-07-10_at_1.10.37_PM_bmtmzu.png" alt="Ramien transformation" loading="lazy">
+          <div class="rc-body"><div class="tag">Ramien · 15 pounds lost</div><h3>Ramien Lost 15 Pounds and Transformed His Relationship With Food — At 50, Working 14-Hour Days at NASA</h3><p>50 yrs old · NASA contractor · 10–14 hr days · 15 lbs lost in 4 months · Deadlifted 2× body weight</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOUND FAMILIAR (explicit eids: does not shift the editor's auto ids) -->
   <section class="sf" data-eid="sf">
     <div class="wrap" data-eid="sf-wrap">
       <h2 data-eid="sf-h">Any of these sound familiar?</h2>
@@ -437,7 +463,7 @@ body.jv-editing .sticky small{display:block}
   </div>
 
   <!-- CLIENT RESULTS -->
-  <section>
+  <section hidden>
     <div class="wrap wide">
       <h2><span class="hl">Client Results. You're Next!</span></h2>
       <div class="results">
