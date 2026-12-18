@@ -340,6 +340,12 @@ body.jv-editing .sticky small{display:block}
 .sf-list li:before{content:"✓";position:absolute;left:16px;top:13px;color:var(--g);font-weight:800}
 .sf-close{font-size:19px;font-weight:700;max-width:640px;margin:0 auto 22px;line-height:1.4}
 .cols:has(> .col.bad[hidden]){grid-template-columns:1fr;max-width:640px;margin-left:auto;margin-right:auto}
+/* tighter spacing between sections (Julian, 17 Dec) */
+section{padding:40px 0}
+.hero{padding-bottom:20px}
+.results-top{padding-top:16px}
+@media (max-width:640px){section{padding:28px 0}.hero{padding-bottom:12px}.results-top{padding-top:8px}}
+@media (min-width:760px){section{padding:52px 0}.hero{padding-top:40px;padding-bottom:24px}.results-top{padding-top:20px}}
 </style>
 <script>window.JV_BAKED_AT="2026-12-12T15:39:14.816162+00:00";</script>
 <script>window.JV_EDITOR_EARLY={ site:"jv-apply", page:1, pwKey:"jv", api:"https://jv-dashboard-chi.vercel.app/api/content" };</script>
