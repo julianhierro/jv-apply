@@ -107,7 +107,8 @@ section.alt{background:var(--soft)}
 .pill:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-right:8px;vertical-align:1px}
 h1{font-size:36px;line-height:1.1;font-weight:900;margin:0 0 16px}
 .subhead{font-size:20px;line-height:1.4;font-weight:700;color:var(--ink);margin:0 auto 12px;max-width:640px}
-.hero .subhead.after-cta{font-size:16px;line-height:1.55;font-weight:400;color:var(--muted);margin:18px auto 0;max-width:560px}
+.hero .subhead.after-video{font-size:16px;line-height:1.5;font-weight:500;color:var(--ink);margin:-8px auto 20px;max-width:600px}
+@media(min-width:700px){.hero .vsl{max-width:540px}.hero .vsl-cap{margin-bottom:16px}.hero .subhead.after-video{font-size:15.5px;max-width:640px;margin-bottom:16px}}
 .sub{font-size:18px;line-height:1.45;color:var(--muted);font-weight:500;margin:0 auto 26px;max-width:580px}
 .tp{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin-bottom:22px;color:var(--ink)}
 .tp-stars{display:inline-flex;gap:2px}
@@ -390,7 +391,7 @@ body.jv-editing .sticky small{display:block}
   <!-- HERO -->
   <div class="hero wrap">
     <div class="pill" data-eid="h2-eyebrow" style="font-size:14px;font-weight:700">For vegans who want to stop the yo-yo cycle</div>
-    <h1 data-eid="h2-headline" style="font-size:30px">Get toned, lean and strong on a high-protein plant-based diet and finally stay consistent.</h1>
+    <h1 data-eid="h2-headline" style="font-size:clamp(32px,4.6vw,44px)">Get toned, lean and strong on a high-protein plant-based diet and finally stay consistent.</h1>
     <div class="pill" hidden>For Vegan Looking To Build Muscle, Get Strong, And Get Lean</div>
     <h1 hidden>Lose 10-40 lbs of Fat, Build Muscle, Tone Up And Get Fit On A 100% Plant-Based Diet</h1>
     <p class="subhead" data-eid="subhead" hidden>We're looking for 6 vegans who want to get in the best shape of their life within the next 6 months on a plant-based diet.</p>
@@ -398,11 +399,11 @@ body.jv-editing .sticky small{display:block}
     <div class="tp"><span class="tp-stars" aria-label="5 stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span> Excellent · TrustScore 4.7</div>
     <div class="vsl"><button type="button" class="vfac" data-src="https://www.youtube.com/embed/ik3Q8tbLM6M?rel=0" aria-label="Play: Jacked Vegans coaching video"><img data-noedit src="assets/videos/yik3Q8tbLM6M.webp" width="960" height="540" alt="" fetchpriority="high"><span data-noedit class="vplay" aria-hidden="true"></span></button></div>
     <p class="vsl-cap">▶ Watch the video</p>
+    <p class="subhead after-video" data-eid="h2-sub2">You've tried multiple diets, different workout programs, maybe even hired a personal trainer. Life got busy, and you had no one checking in with you. Let us build you a personalized meal plan and training program, and check in with you every day and hold you accountable every single day, so one bad day doesn't turn into a bad month.</p>
     <a class="vsl-link" data-eid="vsl-video" href="https://www.youtube.com/watch?v=ik3Q8tbLM6M">🎬 VSL video link: click here to change the video</a>
     <a class="btn cta" href="#apply" data-where="hero-old" hidden>Apply Now <span>→</span></a>
     <a class="btn cta" id="hero-cta" href="#apply" data-where="hero" data-eid="h2-cta">Book a free 20-minute call →</a>
     <p class="under-cta" data-eid="h2-under">A quick call to see if we’re a good fit.</p>
-    <p class="subhead after-cta" data-eid="h2-sub">You’re not a beginner. You’ve counted macros and you’ve trained before, maybe you even worked with a coach or trainer in the past. Then life got busy, you fell off, and you had no one in your corner. Here, a vegan coach builds your plans and holds you accountable every day, so one bad week doesn't turn into a month.</p>
   </div>
 
     <!-- CLIENT RESULTS (moved under the first button; data-noedit so editor ids do not shift; original kept hidden below) -->
