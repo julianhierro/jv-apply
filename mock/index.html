@@ -348,6 +348,7 @@ body.jv-editing .sticky small{display:block}
 .sf-list li{position:relative;padding:14px 16px 14px 46px;background:#fff;border:1px solid #e6e6e6;border-radius:12px;font-size:17px;line-height:1.45}
 .sf-list li:before{content:"✓";position:absolute;left:16px;top:13px;color:var(--g);font-weight:800}
 .sf-close{font-size:19px;font-weight:700;max-width:640px;margin:0 auto 22px;line-height:1.4}
+.cols:has(> .col.bad[hidden]){grid-template-columns:1fr;max-width:640px;margin-left:auto;margin-right:auto}
 </style>
 <script>window.JV_BAKED_AT="2026-12-12T15:39:14.816162+00:00";</script>
 <script>window.JV_EDITOR_EARLY={ site:"jv-apply", page:1, pwKey:"jv", api:"https://jv-dashboard-chi.vercel.app/api/content" };</script>
@@ -499,7 +500,7 @@ body.jv-editing .sticky small{display:block}
         <h3>Everything a Vegan Needs To Get Fit in One Place</h3>
         <p>I'm Julian, CEO of Jacked Vegans. We specialize in two groups: skinny fat vegans who want to lose body fat, get lean, get strong and get shredded — and overweight vegans who want to lose fat, build muscle and get fit. If that's you, here's exactly what you get.</p>
         <div class="cols" style="margin-top:20px">
-          <div class="col bad">
+          <div class="col bad" hidden>
             <h4>Sound Familiar?</h4>
             <ul>
               <li><b>You Look Soft No Matter What You Do</b><span>You're not overweight but you don't look fit either. Skinny fat is the frustrating middle ground — too much fat, too little muscle — and generic plans never address it directly.</span></li>
